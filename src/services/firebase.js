@@ -3,13 +3,13 @@ import { getAuth } from "firebase/auth"
 import { getFirestore } from "firebase/firestore"
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBbpBpSaYrPDgmT-ZRdkay34GXbeXZiXCs",
-  authDomain: "reposicao-17c6b.firebaseapp.com",
-  projectId: "reposicao-17c6b",
-  storageBucket: "reposicao-17c6b.firebasestorage.app",
-  messagingSenderId: "896747173680",
-  appId: "1:896747173680:web:db288e8f8e54627326baf5",
-  measurementId: "G-EEX7QCE9QM"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 const app = initializeApp(firebaseConfig)
