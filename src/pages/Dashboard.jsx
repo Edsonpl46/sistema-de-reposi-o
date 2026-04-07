@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState, useContext } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { db } from "../services/firebase"
 import { collection, getDocs, deleteDoc, doc, updateDoc } from "firebase/firestore"
 import { AuthContext } from "../contexts/AuthContext"
 
 export default function Dashboard() {
+  const { user } = useContext(AuthContext)
+  const navigate = useNavigate()
   const [professores, setProfessores] = useState([])
   const [alunos, setAlunos] = useState([])
   const [reposicoes, setReposicoes] = useState([])
@@ -67,6 +69,23 @@ export default function Dashboard() {
     } catch (err) {
       console.error(err)
       setError("Erro ao alterar presença. Tente novamente.")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const excluirReposicao = async (id) => {
+    const confirmar = window.confirm("Deseja realmente excluir esta reposição?")
+    if (!confirmar) return
+
+    try {
+      setLoading(true)
+      await deleteDoc(doc(db, "reposicoes", id))
+      await carregar()
+      setError("")
+    } catch (err) {
+      console.error(err)
+      setError("Erro ao excluir reposição. Tente novamente.")
     } finally {
       setLoading(false)
     }
