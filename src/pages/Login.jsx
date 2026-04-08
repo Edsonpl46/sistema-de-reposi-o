@@ -119,7 +119,7 @@ export default function Login() {
 
       {/* Informação adicional */}
       <div className="fixed bottom-6 right-6 pointer-events-none">
-        <p className="text-xs text-white/70 font-medium">© 2024 Reposições</p>
+        <p className="text-xs text-white/70 font-medium">© 2026 Reposições</p>
       </div>
     </div>
   )
